@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Eu te amo, Hugo</title>
+  <meta name="description" content="Um site simples e fofo dizendo: eu te amo, Hugo.">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg:#0f0a1f;
+      --card:#18122f;
+      --text:#f7f7fb;
+      --muted:#c7c8dd;
+      --line:rgba(255,255,255,.08);
+      --pink:#ff9acd;
+      --rose:#ff6fa6;
+      --violet:#8d86ff;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      background:
+        radial-gradient(800px 400px at 10% -10%, rgba(255,154,205,.18), transparent),
+        radial-gradient(900px 500px at 90% -10%, rgba(141,134,255,.16), transparent),
+        var(--bg);
+      overflow-x:hidden;
+    }
+    .bg{
+      position:fixed; inset:0; pointer-events:none; opacity:.4;
+      background:
+        radial-gradient(1200px 600px at 20% 10%, rgba(255,154,205,.16), transparent),
+        radial-gradient(1200px 600px at 80% 0%, rgba(141,134,255,.14), transparent);
+      filter: blur(20px);
+    }
+    .card{
+      width:min(900px, 92vw);
+      margin: clamp(36px, 8vh, 80px) auto 20px;
+      background: var(--card);
+      border:1px solid var(--line);
+      border-radius: 16px;
+      padding: clamp(18px, 4vw, 32px);
+      backdrop-filter: blur(6px);
+      box-shadow: 0 10px 30px rgba(0,0,0,.25);
+    }
+    h1{ font-size: clamp(32px, 6vw, 72px); margin:0 0 6px; line-height:1.1; }
+    .grad{
+      background: linear-gradient(90deg, var(--pink), var(--rose), var(--violet));
+      -webkit-background-clip:text; background-clip:text; color:transparent;
+    }
+    .sub{ margin:0 0 14px; color:var(--muted); }
+    .mensagem{ margin: 18px 0 12px; }
+    .mensagem p{ margin: 0 0 10px; }
+    .assinatura{ color: var(--muted); }
+    .acoes{ display:flex; gap:10px; flex-wrap:wrap; margin-top:8px; }
+    .btn{
+      padding:10px 14px; border:1px solid var(--line); border-radius:12px;
+      color:var(--text); background:transparent; text-decoration:none; font-weight:600;
+    }
+    .btn:hover{ border-color: var(--pink); }
+    .sec{ width:min(900px, 92vw); margin: 24px auto; }
+    .sec h2{ font-size: clamp(22px, 4vw, 34px); margin:0 0 10px; }
+    .grid{ display:grid; gap:12px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+    .grid figure{ margin:0; background: var(--card); border:1px solid var(--line); border-radius:12px; padding:10px; }
+    .grid svg{ width:100%; height:auto; display:block; border-radius:8px; }
+    .grid figcaption{ color:var(--muted); font-size: 13px; margin-top:6px; }
+    .promessas{ margin:0; padding-left:18px; color:var(--text); }
+    .promessas li{ margin:6px 0; }
+    .rodape{
+      width:min(900px, 92vw); margin: 30px auto 60px; color:var(--muted);
+      text-align:center;
+    }
+    /* corações animados */
+    .heart{
+      position: fixed;
+      bottom:-40px;
+      width: 22px; height: 22px;
+      background: radial-gradient(circle at 30% 30%, var(--pink), var(--rose));
+      transform: rotate(45deg);
+      animation: rise linear infinite;
+      opacity:.8;
+    }
+    .heart::before, .heart::after{
+      content:''; position:absolute; width:22px; height:22px; border-radius:50%; background: inherit;
+    }
+    .heart::before{ left:-11px; }
+    .heart::after{ top:-11px; }
+    @keyframes rise{
+      0%   { transform: translateY(0) rotate(45deg) scale(1); opacity:.0; }
+      10%  { opacity:.9; }
+      100% { transform: translateY(-110vh) rotate(45deg) scale(1.4); opacity:0; }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg"></div>
+  <main class="card">
+    <h1>eu te amo, <span class="grad">Hugo</span> 💘</h1>
+    <p class="sub">não é pouco. é muito. é sempre.</p>
+    <section class="mensagem">
+      <p>
+        Se o mundo ficasse mudo, meu coração ainda gritaria seu nome.
+        Se o tempo desacelerasse, eu contaria cada batida pensando em você.
+      </p>
+      <p class="assinatura">— com amor, <strong>Emmy</strong></p>
+    </section>
+    <div class="acoes">
+      <a class="btn" href="#galeria">Momentos</a>
+      <a class="btn" href="#promessas">Promessas</a>
+    </div>
+  </main>
+  <section id="galeria" class="sec">
+    <h2>Nossos momentos</h2>
+    <div class="grid">
+      <figure>
+        <!-- Coração 1 -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+          <defs>
+            <linearGradient id="g1" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ff9acd"/>
+              <stop offset="100%" stop-color="#8d86ff"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" rx="12" fill="#18122f"/>
+          <path d="M60 65c25-15 35-25 35-37a16 16 0 0 0-31-6A16 16 0 0 0 25 28c0 12 10 22 35 37z" fill="url(#g1)"/>
+        </svg>
+        <figcaption>Seu sorriso é meu lugar favorito.</figcaption>
+      </figure>
+      <figure>
+        <!-- Coração 2 -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+          <defs>
+            <linearGradient id="g2" x1="0" x2="1">
+              <stop offset="0%" stop-color="#8d86ff"/>
+              <stop offset="100%" stop-color="#ff6fa6"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" rx="12" fill="#18122f"/>
+          <circle cx="40" cy="35" r="16" fill="url(#g2)"/>
+          <circle cx="60" cy="45" r="10" fill="url(#g2)" opacity=".7"/>
+          <circle cx="78" cy="30" r="12" fill="url(#g2)" opacity=".85"/>
+        </svg>
+        <figcaption>Com você, o dia fica leve.</figcaption>
+      </figure>
+      <figure>
+        <!-- Coração 3 -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80">
+          <defs>
+            <linearGradient id="g3" x1="0" x2="1">
+              <stop offset="0%" stop-color="#ff9acd"/>
+              <stop offset="100%" stop-color="#ff6fa6"/>
+            </linearGradient>
+          </defs>
+          <rect width="100%" height="100%" rx="12" fill="#18122f"/>
+          <rect x="18" y="26" width="84" height="28" rx="14" fill="url(#g3)"/>
+        </svg>
+        <figcaption>Te amo hoje, amanhã e depois.</figcaption>
+      </figure>
+    </div>
+  </section>
+  <section id="promessas" class="sec">
+    <h2>Promessas simples</h2>
+    <ul class="promessas">
+      <li>te ouvir com carinho.</li>
+      <li>torcer por você em silêncio e em voz alta.</li>
+      <li>fazer do “nós” o meu plano favorito.</li>
+    </ul>
+  </section>
+  <footer class="rodape">
+    <p>Feito com 💖 por Emmy para Hugo.</p>
+
+  </footer>
+  <script>
+    // Efeito: corações subindo sutilmente
+    (function hearts(){
+      const n = 16;
+      for(let i=0;i<n;i++){
+        const h = document.createElement('div');
+        h.className = 'heart';
+        h.style.left = Math.random()*100+'vw';
+        h.style.animationDelay = (Math.random()*6)+'s';
+        h.style.animationDuration = (6+Math.random()*6)+'s';
+        document.body.appendChild(h);
+      }
+    })();
+  </script>
+</body>
+</html>
